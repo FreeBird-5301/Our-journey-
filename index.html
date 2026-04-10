@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 1st Anniversary ❤️</title>
+    <style>
+        body { 
+            /* Start with clear background art (No Blur) */
+            background-image: url('anniversary-art.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            text-align: center; 
+            overflow-x: hidden; 
+            padding-bottom: 50px;
+            transition: background 1.2s ease-in-out;
+        }
+
+        h1 { display: none; } /* Header text removed */
+
+        .fairy-light { position: fixed; color: rgba(255, 255, 255, 0.8); font-size: 15px; z-index: -1; animation: shine 5s infinite ease-in-out; }
+        @keyframes shine { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(10px); } }
+
+        /* Rose is positioned low to avoid faces */
+        .rose-button { 
+            font-size: 80px; 
+            cursor: pointer; 
+            margin-top: 60vh; 
+            animation: pulseGlow 2s infinite; 
+            z-index: 10; 
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+        }
+        @keyframes pulseGlow { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* Style for instruction text below the rose */
+        #instruction-wrapper { margin-top: 10px; z-index: 10; }
+        #instruction { 
+            color: #ff4d6d; 
+            background: rgba(255, 255, 255, 0.9); 
+            padding: 8px 18px; 
+            border-radius: 30px; 
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: inline-block;
+        }
+        .flower-icon { font-size: 25px; margin-top: 5px; display: block; }
+
+        #quiz-container {
+            display: none; background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 20px; 
+            width: 85%; max-width: 350px; margin-top: 30vh; border: 2px dashed #ff4d6d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        #quiz-input { padding: 12px; width: 90%; border-radius: 10px; border: 1px solid #ddd; font-size: 1.1rem; margin-bottom: 15px; text-align: center; }
+        .quiz-btn { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 25px; font-weight: bold; cursor: pointer; }
+
+        .gift-container { display: none; margin-top: 30px; width: 100%; max-width: 380px; }
+        .box-wrapper { margin: 30px 0; }
+
+        .gift-box {
+            font-size: 70px; background: #fff; width: 130px; height: 130px; 
+            line-height: 130px; border-radius: 30px; margin: 0 auto;
+            cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            transition: 0.4s; border: 3px solid #ff4d6d;
+        }
+
+        .content { display: none; background: white; padding: 20px; border-radius: 20px; margin: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); animation: openUp 0.6s forwards; }
+        @keyframes openUp { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+        .gift-media { width: 100%; border-radius: 15px; margin-bottom: 15px; }
+        
+        .particle { position: absolute; color: #ff4d6d; animation: flyUp 3.5s forwards; pointer-events: none; }
+        @keyframes flyUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+
+        .poetic-kannada { 
+            color: #ffffff; text-shadow: 2px 2px 5px rgba(0,0,0,0.8); font-weight: bold; margin: 40px 15px; 
+            font-size: 1.3rem; line-height: 1.6; font-style: italic;
+        }
+        .english-translation { color: #fff; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); font-size: 0.9rem; margin-bottom: 40px; }
+    </style>
+</head>
+<body id="mainBody">
+
+<audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<div class="rose-button" id="main-rose" onclick="startQuiz()">🌹</div>
+
+<div id="instruction-wrapper">
+    <div id="instruction">Tap the rose, my love</div>
+    <div class="flower-icon">💐</div>
+</div>
+
+<div id="quiz-container">
+    <h2 style="color:#ff4d6d; margin-top:0;">Memory Test! 🗝️</h2>
+    <p style="color:#666;">When did we meet for the first time?</p>
+    <p style="font-size: 0.8rem; color: #999;">(Format: DD/MM/YYYY)</p>
+    <input type="text" id="quiz-input" placeholder="00/00/0000" required>
+    <br>
+    <button class="quiz-btn" onclick="checkAnswer()">Unlock My Heart! ❤️</button>
+    <p id="quiz-feedback" style="color: #ff4d6d; font-weight:bold; margin-top:10px; display:none;">Not quite right! Think again...</p>
+</div>
+
+<div class="gift-container" id="gift-container">
+    
+    <div class="box-wrapper">
+        <div class="gift-box" onclick="openBox('box1', this)">🎁</div>
+        <div class="content" id="box1-content">
+            <img src="us.jpg" class="gift-media">
+            <h3>Favourite Memory With Favourite One</h3>
+            <p>Every second with you is a blessing. I love you Appu!❤️(Chimpanji manga handi😜🫣)</p>
+        </div>
+    </div>
+
+    <div class="box-wrapper">
+        <div class="gift-box" onclick="openBox('box2', this)">🎁</div>
+        <div class="content" id="box2-content">
+            <img src="flowers.jpg" class="gift-media">
+            <h3>Special Flowers</h3>
+            <p>A bouquet for the one who makes my life bloom. 💐</p>
+        </div>
+    </div>
+
+    <div class="box-wrapper">
+        <div class="gift-box" onclick="openBox('box3', this)">🎁</div>
+        <div class="content" id="box3-content">
+            <img src="cadbury.jpg" class="gift-media">
+            <h3>Sweetest Celebration</h3>
+            <p>Something sweet for the sweetest person. 🍫🎉</p>
+        </div>
+    </div>
+
+    <div class="box-wrapper">
+        <div class="gift-box" onclick="openBox('box4', this)">🎁</div>
+        <div class="content" id="box4-content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJ6eHpxYmR6ZHg5eHpxYmR6ZHg5eHpxYmR6ZHg5/3M4NpbLCTxBqU/giphy.gif" class="gift-media">
+            <h3>Forever Together</h3>
+            <p>Sending you the biggest,warmest hug in the world 🫂🤗❤️</p>
+        </div>
+    </div>
+
+    <div class="poetic-kannada">
+        "ನನ್ನ ಜೀವನದ ಪುಸ್ತಕದಲ್ಲಿ, <br> ನೀನೇ ಅತ್ಯಂತ ಸುಂದರ ಅಧ್ಯಾಯ." ❤️
+    </div>
+    <div class="english-translation">
+        (In the book of my life, you are the most beautiful chapter.)
+    </div>
+    
+    <p style="color: #fff; font-style: italic; margin-bottom: 50px; text-shadow: 1px 1px 3px #000;">Always yours.</p>
+</div>
+
+<script>
+    const correctAnswer = "09/04/2025"; 
+
+    function startQuiz() {
+        document.getElementById('main-rose').style.display = 'none';
+        document.getElementById('instruction-wrapper').style.display = 'none';
+        document.getElementById('quiz-container').style.display = 'block';
+    }
+
+    function checkAnswer() {
+        const input = document.getElementById('quiz-input').value.trim();
+        if (input === correctAnswer) {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('gift-container').style.display = 'block';
+            
+            // Switch background to real pic with dark overlay on success
+            const body = document.getElementById('mainBody');
+            body.style.backgroundImage = "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('background.jpg')";
+
+            document.getElementById('bgMusic').play();
+            for (let i = 0; i < 70; i++) { setTimeout(() => createParticle('❤️'), i * 100); }
+        } else {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.style.display = 'block';
+            setTimeout(() => feedback.style.display = 'none', 3000);
+        }
+    }
+
+    function openBox(id, btn) {
+        const content = document.getElementById(id + '-content');
+        if (content.style.display !== 'block') {
+            content.style.display = 'block';
+            btn.innerHTML = "🎉";
+            for (let i = 0; i < 20; i++) { createParticle('❤️'); }
+        }
+    }
+
+    function createParticle(type) {
+        const p = document.createElement('div');
+        p.innerHTML = type;
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.top = '95vh';
+        p.style.fontSize = (Math.random() * 25 + 15) + 'px';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3500);
+    }
+
+    for(let i=0; i<25; i++) {
+        let fl = document.createElement('div');
+        fl.className = 'fairy-light';
+        fl.innerHTML = '✨';
+        fl.style.left = Math.random() * 100 + 'vw';
+        fl.style.top = Math.random() * 80 + 'vh';
+        fl.style.animationDelay = (Math.random() * 5) + 's';
+        document.body.appendChild(fl);
+    }
+</script>
+
+</body>
+</html>
